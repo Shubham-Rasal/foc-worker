@@ -1,6 +1,9 @@
 import express from 'express';
 import { privateKeyToAccount } from 'viem/accounts';
-import { Buffer } from 'buffer';
+
+// Use Function constructor to prevent TypeScript from compiling import() → require()
+// This is needed because @filoz/synapse-sdk is ESM-only and can't be require()'d
+const importDynamic = new Function('modulePath', 'return import(modulePath)') as (m: string) => Promise<any>;
 
 const app = express();
 app.use(express.json({ limit: '50mb' }));
@@ -39,7 +42,7 @@ app.post('/store', async (req, res) => {
 
       log(`[store] Account: ${account.address}`);
 
-      const { Synapse } = await import('@filoz/synapse-sdk');
+      const { Synapse } = await importDynamic('@filoz/synapse-sdk');
       log('[store] Synapse SDK imported, creating instance...');
 
       const synapse = await (Synapse as any).create({ account, withCDN, source: null });

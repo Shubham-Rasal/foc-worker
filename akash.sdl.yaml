@@ -2,7 +2,7 @@ version: "2.0"
 
 services:
   foc-worker:
-    image: ghcr.io/shubham-rasal/foc-worker:latest
+    image: ghcr.io/shubham-rasal/foc-worker:sha-d05e2a23
     env:
       - AGENT_PRIVATE_KEY=
       - INTERNAL_AGENT_KEY=a2a-internal-poc-key-2026
