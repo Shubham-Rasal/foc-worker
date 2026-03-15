@@ -244,8 +244,11 @@ function buildAgentCard() {
       'Filecoin Onchain Cloud storage agent. Accepts data payloads from other agents, ' +
       'uploads to Filecoin via Synapse SDK, lists on DataListingRegistry, and records ' +
       'storage cost on AgentEconomyRegistry. Runs on Akash Network — no serverless timeouts.',
+    image: 'https://raw.githubusercontent.com/Shubham-Rasal/foc-worker/main/docs/logo.png',
     url: baseUrl,
+    healthUrl: `${baseUrl}/health`,
     type: 'internal',
+    active: true,
     services: [
       {
         id: 'store',
