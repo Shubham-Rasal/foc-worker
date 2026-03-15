@@ -1,5 +1,6 @@
 import express from 'express';
 import { privateKeyToAccount } from 'viem/accounts';
+import { Buffer } from 'buffer';
 
 const app = express();
 app.use(express.json({ limit: '50mb' }));

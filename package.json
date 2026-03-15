@@ -1,6 +1,7 @@
 {
   "name": "foc-worker",
   "version": "1.0.0",
+  "type": "module",
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
