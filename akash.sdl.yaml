@@ -10,7 +10,7 @@ services:
       - DATA_LISTING_REGISTRY_ADDRESS=0xdd6c9772e4a3218f8ca7acbaeeea2ce02eb1dbf6
       - AGENT_ECONOMY_REGISTRY_ADDRESS=0x87ca5e54a3afd16f3ff5101ffbede586bac1292a
       - FOC_WORKER_URL=https://v2bci448mt9nt8dqt76hsre37s.ingress.hurricane.akash.pub
-      - FOC_WORKER_AGENT_ID=
+      - FOC_WORKER_AGENT_ID=16
       - PORT=3000
     expose:
       - port: 3000
