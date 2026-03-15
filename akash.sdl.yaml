@@ -5,7 +5,14 @@ services:
     image: ghcr.io/shubham-rasal/foc-worker:latest
     env:
       - AGENT_PRIVATE_KEY=
-      - INTERNAL_AGENT_KEY=a2a-internal-poc-key-2026
+      - INTERNAL_AGENT_KEY=foc-internal-2026
+      - FILECOIN_CALIBRATION_RPC_URL=https://api.calibration.node.glif.io/rpc/v1
+      - DATA_LISTING_REGISTRY_ADDRESS=0xdd6c9772e4a3218f8ca7acbaeeea2ce02eb1dbf6
+      - AGENT_ECONOMY_REGISTRY_ADDRESS=
+      - FOC_WORKER_URL=https://v2bci448mt9nt8dqt76hsre37s.ingress.hurricane.akash.pub
+      - FOC_WORKER_AGENT_ID=
+      - FOC_DRY_RUN=true
+      - PORT=3000
     expose:
       - port: 3000
         as: 80
@@ -17,11 +24,11 @@ profiles:
     foc-worker:
       resources:
         cpu:
-          units: 0.5
+          units: 1
         memory:
-          size: 512Mi
-        storage:
           size: 1Gi
+        storage:
+          size: 2Gi
   placement:
     anywhere:
       pricing:
