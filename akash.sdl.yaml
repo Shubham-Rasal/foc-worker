@@ -1,0 +1,36 @@
+version: "2.0"
+
+services:
+  foc-worker:
+    image: docker.io/bluequbit/foc-worker:latest
+    env:
+      - AGENT_PRIVATE_KEY=
+      - INTERNAL_AGENT_KEY=a2a-internal-poc-key-2026
+    expose:
+      - port: 3000
+        as: 80
+        to:
+          - global: true
+
+profiles:
+  compute:
+    foc-worker:
+      resources:
+        cpu:
+          units: 0.5
+        memory:
+          size: 512Mi
+        storage:
+          size: 1Gi
+  placement:
+    anywhere:
+      pricing:
+        foc-worker:
+          denom: uakt
+          amount: 1000
+
+deployment:
+  foc-worker:
+    anywhere:
+      profile: foc-worker
+      count: 1
