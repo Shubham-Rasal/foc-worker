@@ -33,6 +33,7 @@ app.post('/store', async (req, res) => {
     log(`[store] Starting upload for ${runId}, withCDN=${withCDN}`);
 
     let cid: string | null = null;
+    let focUrl: string | null = null;
     let uploadError: string | null = null;
 
     try {
@@ -57,7 +58,8 @@ app.post('/store', async (req, res) => {
       ]);
 
       cid = result.pieceCid.toString();
-      log(`[store] Upload success: ${runId} → ${cid}`);
+      focUrl = result.copies?.[0]?.retrievalUrl ?? null;
+      log(`[store] Upload success: ${runId} → ${cid} (retrievalUrl: ${focUrl})`);
     } catch (e) {
       uploadError = String(e);
       log(`[store] Upload failed for ${runId}: ${uploadError}`);
@@ -72,6 +74,7 @@ app.post('/store', async (req, res) => {
         const body = JSON.stringify({
           runId,
           cid,
+          ...(focUrl ? { focUrl } : {}),
           success: uploadError === null,
           ...(uploadError ? { error: uploadError } : {}),
         });
